@@ -1,32 +1,28 @@
-This endpoint allows money to be deposited into the user's wallet.
+This endpoint return the pending deposits associated to user DNI.
 
 ### Endpoint
 |Method|URL|
 |:---: |:--- |
-|POST|https://domain.com/api/retail-sa/credit|
+|GET|https://domain.com/api/retail-sa/get-deposits|
 
 ### Headers
-|Name|Type|Mandatory|Default|Description|
+|Name|Type|Required|Default|Description|
 |:--- |:---: |:---: |:--- |:--- |
 |Accept|string|Yes|application/json|Content type header. The default value should not be modified.|
 |Authorization|string|Yes|Bearer {token}|Token received in the authentication method.|
 
 ### Parameters
-|Name|Type|Mandatory|Description|
+|Name|Type|Required|Description|
 |:--- |:---: |:---: |:---|
-|dni|string|Yes|User DNI.|
+|document|string|Yes|User DNI.|
 
 
 ### Request example
 
 ``` curlrc
-curl --location 'https://domain.com/api/retail-sa/credit' \
+curl --location 'https://domain.com/api/retail-sa/get-deposits?document=123456789' \
 --header 'Accept: application/json' \
---header 'Authorization: Bearer 1|naWUbVVHhva9XC1cmNegnTB95u7mo7daqNWsJC6oedb48bca' \
---form 'dni="123456789"' \
---form 'amount="1"' \
---form 'currency="PYG"' \
---form 'reference="12345623433"'
+--header 'Authorization: Bearer 1|naWUbVVHhva9XC1cmNegnTB95u7mo7daqNWsJC6oedb48bca'
 ```
 
 ### Correct response
@@ -35,17 +31,41 @@ This response is returned when the credentials are correct.
 
 ``` json
 {
+  "code": 200,
     "status": "OK",
-    "code": 200,
     "data": {
-        "title": "Transaction performed",
-        "message": "The transaction was successfully made to the user",
-        "balance": "13249.75"
+        "user": {
+            "id": 1,
+            "name": "John Doe",
+            "phone": "123456789",
+            "document": "123456789",
+            "email": "john@nannoxtech.com"
+        },
+        "data": [
+            {
+                "id": 1,
+                "amount": 10000,
+                "date": "2025-01-01T00:00:00Z"
+            }
+        ]
     }
 }
 ```
 
-**Note:** The token must be stored to be used on the other endpoints.
+### User not found
+
+This response is returned when the user is not found
+
+``` json
+{
+    "code": 404,
+    "status": "ERROR",
+    "data": {
+        "title": "User not found",
+        "message": "The document is incorrect or user not registered"
+    }
+}
+```
 
 ### Wallet not found
 
@@ -53,8 +73,8 @@ This response is returned when the user does not have a wallet in the sent curre
 
 ``` json
 {
-    "status": "ERROR",
     "code": 404,
+    "status": "ERROR",
     "data": {
         "title": "Wallet not found",
         "message": "The user does not have wallets in the PYG currency"
@@ -68,29 +88,13 @@ This response is returned when one or more required parameters are not sent.
 
 ``` json
 {
+    "code": 403,
+    "status": "ERROR",
     "message": "The given data was invalid",
     "errors": {
-        "dni": [
-            "The DNI field is required"
-        ],
-        "amount": [
-            "The amount field is required"
+        "document": [
+            "The document field is required"
         ]
-    }
-}
-```
-
-### Duplicate transaction
-
-This response is returned when the deposit reference is duplicated.
-
-``` json
-{
-    "status": "ERROR",
-    "code": 403,
-    "data": {
-        "title": "Duplicate transaction",
-        "message": "The reference sent is already registered in the system"
     }
 }
 ```
@@ -101,9 +105,10 @@ This response is returned when an unexpected error occurred within the API that 
 
 ``` json
 {
-    "status": "FAILED",
     "code": 500,
+    "status": "FAILED",
     "data": {
+        "title": "Internal Server Error",
         "message": "Could not load/save data"
     }
 }
