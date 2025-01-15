@@ -31,7 +31,7 @@ This response is returned when the credentials are correct.
 
 ``` json
 {
-  "code": 200,
+    "code": 200,
     "status": "OK",
     "data": {
         "user": {
