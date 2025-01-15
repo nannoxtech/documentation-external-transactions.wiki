@@ -15,9 +15,6 @@ This endpoint allows money to be deposited into the user's wallet.
 |Name|Type|Mandatory|Description|
 |:--- |:---: |:---: |:---|
 |dni|string|Yes|User DNI.|
-|amount|string|Yes|Amount to be credited.|
-|currency|string|Yes|Amount currency.|
-|reference|string|Yes|Reference for the deposit. It must be unique.|
 
 
 ### Request example
