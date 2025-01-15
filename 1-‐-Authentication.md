@@ -1,17 +1,17 @@
-This endpoint allows you to obtain a token to use the API.
+This endpoint allows you to obtain a token to use the API. These tokens should not be stored, they will have an expiration of 15 minutes.
 
 ### Endpoint
 |Method|URL|
 |:---: |:--- |
-|POST|https://domain.com/api/auth/login|
+|POST|https://domain.com/api/retail-sa/auth|
 
 ### Headers
-|Name|Type|Mandatory|Default|Description|
+|Name|Type|Required|Default|Description|
 |:--- |:---: |:---: |:--- |:--- |
 |Accept|string|Yes|application/json|Content type header. The default value should not be modified.|
 
 ### Parameters
-|Name|Type|Mandatory|Description|
+|Name|Type|Required|Description|
 |:--- |:---: |:---: |:---|
 |login|string|Yes|Username used to login.|
 |password|string|Yes|User password.|
@@ -19,7 +19,7 @@ This endpoint allows you to obtain a token to use the API.
 ### Request example
 
 ``` curlrc
-curl --location 'https://domain.com/api/auth/login' \
+curl --location 'https://domain.com/api/retail-sa/auth' \
     --header 'Accept: application/json' \
     --form 'login="test"' \
     --form 'password=""'
@@ -34,17 +34,10 @@ This response is returned when the credentials are correct.
     "status": "OK",
     "code": 200,
     "data": {
-        "id": 123,
-        "username": "username",
-        "first_name": "First name",
-        "last_name": "Last name",
-        "dni": "123456789",
         "token": "1|naWUbVVHhva9XC1cmNegnTB95u7mo7daqNWsJC6oedb48bca"
     }
 }
 ```
-
-**Note:** The token must be stored to be used on the other endpoints.
 
 ### Invalid credentials
 
@@ -52,9 +45,10 @@ This response is returned when the credentials are invalid.
 
 ``` json
 {
-    "status": "ERROR",
     "code": 403,
+    "status": "ERROR",
     "data": {
+        "title": "Forbidden",
         "message": "Invalid credentials"
     }
 }
@@ -66,6 +60,8 @@ This response is returned when one or more required parameters are not sent.
 
 ``` json
 {
+    "code": 403,
+    "status": "ERROR",
     "message": "The given data was invalid",
     "errors": {
         "login": [
@@ -84,9 +80,10 @@ This response is returned when an unexpected error occurred within the API that 
 
 ``` json
 {
-    "status": "FAILED",
     "code": 500,
+    "status": "FAILED",
     "data": {
+        "title": "Internal Server Error",
         "message": "Could not load/save data"
     }
 }
