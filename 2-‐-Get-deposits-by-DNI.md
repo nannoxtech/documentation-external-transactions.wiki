@@ -27,7 +27,7 @@ curl --location 'https://domain.com/api/retail-sa/deposits?document=123456789' \
 
 ### Correct response
 
-This response is returned when the credentials are correct.
+This response is returned when the credentials are correct and request was processed successfully.
 
 ``` json
 {
@@ -45,7 +45,7 @@ This response is returned when the credentials are correct.
             {
                 "id": 1,
                 "amount": 10000,
-                "date": "2025-01-01T00:00:00Z"
+                "created_at": "2025-01-01T00:00:00Z"
             }
         ]
     }
