@@ -31,8 +31,8 @@ This response is returned when the credentials are correct.
 
 ``` json
 {
-    "status": "OK",
     "code": 200,
+    "status": "OK",
     "data": {
         "token": "1|naWUbVVHhva9XC1cmNegnTB95u7mo7daqNWsJC6oedb48bca"
     }
