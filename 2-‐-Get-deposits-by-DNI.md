@@ -88,7 +88,7 @@ This response is returned when one or more required parameters are not sent.
 
 ``` json
 {
-    "code": 403,
+    "code": 400,
     "status": "ERROR",
     "message": "The given data was invalid",
     "errors": {
