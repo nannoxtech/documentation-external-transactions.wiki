@@ -45,7 +45,7 @@ This response is returned when the credentials are correct and request was proce
             {
                 "id": 1,
                 "amount": 10000,
-                "created_at": "2025-01-01T00:00:00Z"
+                "created_at": "2025-01-01T10:03:00Z",
             }
         ]
     }
