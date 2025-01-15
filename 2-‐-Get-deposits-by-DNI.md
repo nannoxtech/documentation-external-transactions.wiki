@@ -14,7 +14,7 @@ This endpoint return the pending deposits associated to user DNI.
 ### Parameters
 |Name|Type|Required|Description|
 |:--- |:---: |:---: |:---|
-|document|string|Yes|User DNI.|
+|document|string|Yes|User document.|
 
 
 ### Request example
