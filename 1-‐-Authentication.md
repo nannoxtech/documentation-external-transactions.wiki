@@ -13,7 +13,7 @@ This endpoint allows you to obtain a token to use the API. These tokens should n
 ### Parameters
 |Name|Type|Required|Description|
 |:--- |:---: |:---: |:---|
-|login|string|Yes|Username used to login.|
+|username|string|Yes|Username used to login.|
 |password|string|Yes|User password.|
 
 ### Request example
@@ -21,7 +21,7 @@ This endpoint allows you to obtain a token to use the API. These tokens should n
 ``` curlrc
 curl --location 'https://domain.com/api/retail-sa/auth' \
     --header 'Accept: application/json' \
-    --form 'login="test"' \
+    --form 'username="test"' \
     --form 'password=""'
 ```
 
@@ -64,8 +64,8 @@ This response is returned when one or more required parameters are not sent.
     "status": "ERROR",
     "message": "The given data was invalid",
     "errors": {
-        "login": [
-            "The login field is required"
+        "username": [
+            "The username field is required"
         ],
         "password": [
             "The password field is required"
