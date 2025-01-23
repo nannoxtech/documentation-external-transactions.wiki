@@ -41,12 +41,14 @@ This response is returned when the credentials are correct and request was proce
             "document": "123456789",
             "email": "john@nannoxtech.com"
         },
-        "data": {
-            "id": 1,
-            "amount": 10000,
-            "currency": "PYG",
-            "created_at": "2025-01-01T10:03:00Z"
-        }
+        "data": [
+            {
+                "id": 1,
+                "amount": 10000,
+                "currency": "PYG",
+                "created_at": "2025-01-01T10:03:00Z"
+            }
+        ]
     }
 }
 ```
