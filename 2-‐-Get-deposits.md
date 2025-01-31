@@ -61,10 +61,8 @@ This response is returned when the user is not found
 {
     "code": 404,
     "status": "ERROR",
-    "data": {
-        "title": "User not found",
-        "message": "The document is incorrect or user not registered"
-    }
+    "message": "User not found",
+    "error": "The document is incorrect or user not registered"
 }
 ```
 
@@ -76,10 +74,8 @@ This response is returned when the user does not have a wallet in the sent curre
 {
     "code": 404,
     "status": "ERROR",
-    "data": {
-        "title": "Wallet not found",
-        "message": "The user does not have wallets in the PYG currency"
-    }
+    "message": "Wallet not found",
+    "error": "The user does not have wallets in the PYG currency"
 }
 ```
 
@@ -92,7 +88,7 @@ This response is returned when one or more required parameters are not sent.
     "code": 400,
     "status": "ERROR",
     "message": "The given data was invalid",
-    "errors": {
+    "error": {
         "document": [
             "The document field is required"
         ]
@@ -108,9 +104,7 @@ This response is returned when an unexpected error occurred within the API that 
 {
     "code": 500,
     "status": "FAILED",
-    "data": {
-        "title": "Internal Server Error",
-        "message": "Could not load/save data"
-    }
+    "message": "Internal Server Error",
+    "error": "Could not load/save data"
 }
 ```
