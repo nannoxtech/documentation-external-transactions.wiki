@@ -63,10 +63,8 @@ This response is returned when the deposit was already processed or canceled
 {
     "code": 400,
     "status": "ERROR",
-    "data": {
-        "title": "Deposit already processed",
-        "message": "The deposit was already processed or cancelled."
-    }
+    "message": "Deposit already processed",
+    "error": "The deposit was already processed or cancelled."
 }
 ```
 
@@ -78,10 +76,8 @@ This response is returned when the user or deposit was not found
 {
     "code": 404,
     "status": "ERROR",
-    "data": {
-        "title": "User or deposit not found",
-        "message": "The document is incorrect or user not registered"
-    }
+    "message": "User not found",
+    "error": "The document is incorrect or user not registered"
 }
 ```
 
@@ -93,10 +89,8 @@ This response is returned when the user does not have a wallet in the sent curre
 {
     "code": 404,
     "status": "ERROR",
-    "data": {
-        "title": "Wallet not found",
-        "message": "The user does not have wallets in the PYG currency"
-    }
+    "message": "Wallet not found",
+    "error": "The user does not have wallets in the PYG currency"
 }
 ```
 
@@ -109,7 +103,7 @@ This response is returned when one or more required parameters are not sent.
     "code": 400,
     "status": "ERROR",
     "message": "The given data was invalid",
-    "errors": {
+    "error": {
         "id": [
             "The id field is required"
         ],
@@ -131,9 +125,7 @@ This response is returned when an unexpected error occurred within the API that 
 {
     "code": 500,
     "status": "FAILED",
-    "data": {
-        "title": "Internal Server Error",
-        "message": "Could not load/save data"
-    }
+    "message": "Internal server error",
+    "error": "Could not load/save data"
 }
 ```
