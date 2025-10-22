@@ -1,6 +1,6 @@
 ## Index
 
-The following documentation is intended for the Retail SA integrator to consume the API intended for user transactions.
+The following documentation is intended for external providers integrator to consume the API intended for user transactions.
 
 Communication with the API is done through HTTPS requests, using the GET and POST methods.
 
