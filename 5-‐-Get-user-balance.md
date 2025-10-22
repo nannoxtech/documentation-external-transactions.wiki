@@ -3,7 +3,7 @@ This endpoint get user balance by DNI.
 ### Endpoint
 |Method|URL|
 |:---: |:--- |
-|GET|https://domain.com/api/retail-sa/balance|
+|GET|https://domain.com/api/external/transactions/balance|
 
 ### Headers
 |Name|Type|Required|Default|Description|
@@ -19,7 +19,7 @@ This endpoint get user balance by DNI.
 ### Request example
 
 ``` curlrc
-curl --location 'https://domain.com/api/retail-sa/balance?document=123456789' \
+curl --location 'https://domain.com/api/external/transactions/balance?document=123456789' \
 --header 'Accept: application/json' \
 --header 'Authorization: Bearer 1|naWUbVVHhva9XC1cmNegnTB95u7mo7daqNWsJC6oedb48bca'
 ```
