@@ -5,7 +5,7 @@ Retail must generate the order and send the reference to confirm the withdrawal.
 ### Endpoint
 |Method|URL|
 |:---: |:--- |
-|POST|https://domain.com/api/retail-sa/withdrawals/confirm|
+|POST|https://domain.com/api/external/transactions/withdrawals/confirm|
 
 ### Headers
 |Name|Type|Required|Default|Description|
@@ -23,7 +23,7 @@ Retail must generate the order and send the reference to confirm the withdrawal.
 ### Request example
 
 ``` curlrc
-curl --location 'https://domain.com/api/retail-sa/withdrawals/confirm' \
+curl --location 'https://domain.com/api/external/transactions/withdrawals/confirm' \
 --header 'Content-Type: application/json' \
 --header 'Authorization: Bearer 1|naWUbVVHhva9XC1cmNegnTB95u7mo7daqNWsJC6oedb48bca'
 --data '{
