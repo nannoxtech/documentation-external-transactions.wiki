@@ -3,7 +3,7 @@ This endpoint allows you to obtain a token to use the API. These tokens should n
 ### Endpoint
 |Method|URL|
 |:---: |:--- |
-|POST|https://domain.com/api/retail-sa/auth|
+|POST|https://domain.com/api/external/transactions/auth|
 
 ### Headers
 |Name|Type|Required|Default|Description|
@@ -19,7 +19,7 @@ This endpoint allows you to obtain a token to use the API. These tokens should n
 ### Request example
 
 ``` curlrc
-curl --location 'https://domain.com/api/retail-sa/auth' \
+curl --location 'https://domain.com/api/external/transactions/auth' \
     --header 'Accept: application/json' \
     --form 'username="test"' \
     --form 'password=""'
