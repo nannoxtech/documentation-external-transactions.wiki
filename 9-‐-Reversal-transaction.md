@@ -1,6 +1,7 @@
 This service reversal a transaction already confirmed, this will change the status and remove the previously assignment of amount to the user's wallet.
 
-In the case of a deposit, the amount will be withdrawn from the user's wallet. With respect to a withdrawal, the amount will be credited to the user's wallet.
+* When reversal a deposit, the amount will be withdrawn from the user's wallet.
+* When reversal a withdrawal, the amount will be credited to the user's wallet.
 
 For both types of transactions, the user must create another transaction.
 
