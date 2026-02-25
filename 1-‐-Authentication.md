@@ -19,7 +19,7 @@ This endpoint allows you to obtain a token to use the API. These tokens should n
 ### Request example
 
 ``` curlrc
-curl --location 'https://domain.com/api/external/transactions/auth' \
+curl --location 'https://domain.com/api/v1.0/external/transactions/auth' \
     --header 'Accept: application/json' \
     --form 'username="test"' \
     --form 'password=""'
