@@ -5,7 +5,7 @@ External provider must generate the order and send the reference to confirm a de
 ### Endpoint
 |Method|URL|
 |:---: |:--- |
-|POST|https://domain.com/api/external/transactions/deposits/confirm|
+|POST|https://domain.com/api/v1.0/external/transactions/deposits/confirm|
 
 ### Headers
 |Name|Type|Required|Default|Description|
@@ -23,7 +23,7 @@ External provider must generate the order and send the reference to confirm a de
 ### Request example
 
 ``` curlrc
-curl --location 'https://domain.com/api/external/transactions/deposits/confirm' \
+curl --location 'https://domain.com/api/v1.0/external/transactions/deposits/confirm' \
 --header 'Content-Type: application/json' \
 --header 'Authorization: Bearer 1|naWUbVVHhva9XC1cmNegnTB95u7mo7daqNWsJC6oedb48bca'
 --data '{
