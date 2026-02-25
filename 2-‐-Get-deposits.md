@@ -3,7 +3,7 @@ This endpoint return the pending deposits associated to user DNI.
 ### Endpoint
 |Method|URL|
 |:---: |:--- |
-|GET|https://domain.com/api/external/transactions/deposits|
+|GET|https://domain.com/api/v1.0/external/transactions/deposits|
 
 ### Headers
 |Name|Type|Required|Default|Description|
@@ -20,7 +20,7 @@ This endpoint return the pending deposits associated to user DNI.
 ### Request example
 
 ``` curlrc
-curl --location 'https://domain.com/api/external/transactions/deposits?document=123456789' \
+curl --location 'https://domain.com/api/v1.0/external/transactions/deposits?document=123456789' \
 --header 'Accept: application/json' \
 --header 'Authorization: Bearer 1|naWUbVVHhva9XC1cmNegnTB95u7mo7daqNWsJC6oedb48bca'
 ```
