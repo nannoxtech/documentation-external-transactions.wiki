@@ -16,7 +16,7 @@ The reference is optional, but recommended.
 ### Endpoint
 |Method|URL|
 |:---: |:--- |
-|POST| https://domain.com/api/external/transactions/{{type}}/reversal |
+|POST| https://domain.com/api/v1.0/external/transactions/{{type}}/reversal |
 
 ### Headers
 |Name|Type|Required|Default|Description|
@@ -34,7 +34,7 @@ The reference is optional, but recommended.
 ### Request example
 
 ``` curlrc
-curl --location 'https://domain.com/api/external/transactions/deposits/reversal' \
+curl --location 'https://domain.com/api/v1.0/external/transactions/deposits/reversal' \
 --header 'Content-Type: application/json' \
 --header 'Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJ...' \
 --data '{
