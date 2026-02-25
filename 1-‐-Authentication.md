@@ -3,7 +3,7 @@ This endpoint allows you to obtain a token to use the API. These tokens should n
 ### Endpoint
 |Method|URL|
 |:---: |:--- |
-|POST|https://domain.com/api/external/transactions/auth|
+|POST|https://domain.com/api/v1.0/external/transactions/auth|
 
 ### Headers
 |Name|Type|Required|Default|Description|
